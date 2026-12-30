@@ -20,3 +20,14 @@ npm-debug.log*
 
 # Fichiers CV de test
 backend/cv-test.pdf
+
+# Sauvegarde Atlas et scripts temporaires
+backend/backup-atlas-before-repair/
+backend/backup-atlas.js
+backend/preview-atlas-repair.js
+backend/renew-jwt-secret.js
+backend/repair-atlas-text.js
+backend/repair-atlas.js
+backend/test-atlas.js
+backend/verify-atlas.js
+backend/verify-local.js
