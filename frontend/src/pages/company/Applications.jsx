@@ -69,20 +69,45 @@ function Applications() {
     }
   };
 
-  const openCV = async (applicationId) => {
-    try {
-      const response = await API.get(
-        `/applications/${applicationId}/cv`
-      );
+//   const openCV = async (applicationId) => {
+//     try {
+//       const response = await API.get(
+//         `/applications/${applicationId}/cv`
+//       );
 
-      window.open(response.data.cvUrl, "_blank", "noopener,noreferrer");
-    } catch (err) {
-      alert(
-        err.response?.data?.message ||
-          "Impossible de consulter le CV."
-      );
+//       window.open(response.data.cvUrl, "_blank", "noopener,noreferrer");
+//     } catch (err) {
+//       alert(
+//         err.response?.data?.message ||
+//           "Impossible de consulter le CV."
+//       );
+//     }
+//   };
+
+  const openCV = async (applicationId) => {
+  const newWindow = window.open("about:blank", "_blank");
+
+  try {
+    const response = await API.get(
+      `/applications/${applicationId}/cv`
+    );
+
+    if (newWindow) {
+      newWindow.location.href = response.data.cvUrl;
+    } else {
+      alert("Le navigateur a bloqué l'ouverture du CV. Autorisez les fenêtres pop-up.");
     }
-  };
+  } catch (err) {
+    if (newWindow) {
+      newWindow.close();
+    }
+
+    alert(
+      err.response?.data?.message ||
+        "Impossible de consulter le CV."
+    );
+  }
+};
 
   const getStatusLabel = (status) => {
     switch (status) {
