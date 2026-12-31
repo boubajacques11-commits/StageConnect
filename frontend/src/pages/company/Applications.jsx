@@ -84,24 +84,14 @@ function Applications() {
 //     }
 //   };
 
-  const openCV = async (applicationId) => {
-  const newWindow = window.open("about:blank", "_blank");
-
+const openCV = async (applicationId) => {
   try {
     const response = await API.get(
       `/applications/${applicationId}/cv`
     );
 
-    if (newWindow) {
-      newWindow.location.href = response.data.cvUrl;
-    } else {
-      alert("Le navigateur a bloqué l'ouverture du CV. Autorisez les fenêtres pop-up.");
-    }
+    window.location.assign(response.data.cvUrl);
   } catch (err) {
-    if (newWindow) {
-      newWindow.close();
-    }
-
     alert(
       err.response?.data?.message ||
         "Impossible de consulter le CV."
