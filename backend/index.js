@@ -2,6 +2,11 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+console.log("Cloudinary configuré :", {
+  cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+  apiKeyPresent: Boolean(process.env.CLOUDINARY_API_KEY),
+  apiSecretPresent: Boolean(process.env.CLOUDINARY_API_SECRET),
+});
 
 const connectDB = require("./config/db");
 
